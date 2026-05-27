@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+    FRONTEND DEVELOPMENT INTERNSHIP TASK
+    Created for She Can Foundation
+
+    Note:
+    I intentionally designed this website using a similar visual theme,
+    color palette, and modern NGO-style layout inspired by the previous
+    She Can Foundation website so that the redesign still feels connected
+    to the organization’s existing identity and branding.
+
+    Along with maintaining the original theme aesthetics,
+    I added:
+    - Modern responsive UI
+    - Interactive hover animations
+    - Improved typography
+    - Smooth transitions
+    - Enhanced hero section
+    - Better visual hierarchy
+    - Attractive cards and layout
+
+    If considered suitable, this redesigned version could also serve
+    as a modernized landing page concept for the foundation.
+
+    Developed by: Jayant Singh
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>She Can Foundation | Empowering Women</title>
+
+    <link rel="icon" type="image/png" href="logo.jpeg">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f0f;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        nav {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 20px 8%;
+
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(10px);
+
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo span {
+            color: #ff2e2e;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff2e2e;
+        }
+
+        /* HERO SECTION */
+        
+        header {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.72),
+                    rgba(0, 0, 0, 0.72)),
+                url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1600&auto=format&fit=crop');
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            padding: 120px 20px 60px;
+        }
+
+        .hero-content {
+            max-width: 950px;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 5.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+        }
+
+        .hero-content h1 span {
+            color: #ff2e2e;
+        }
+
+        .hero-content p {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e5e5e5;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            margin-top: 40px;
+
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 34px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.35s;
+            letter-spacing: 1px;
+        }
+
+        .primary-btn {
+            background: #ff2e2e;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: white;
+            color: #ff2e2e;
+            transform: translateY(-5px);
+        }
+
+        .secondary-btn {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            color: black;
+            transform: translateY(-5px);
+        }
+
+        /* ABOUT SECTION */
+
+        .about-section {
+            padding: 100px 10%;
+            background: #161616;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .section-title span {
+            color: #ff2e2e;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #d6d6d6;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 18px;
+
+            transition: 0.4s;
+
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .about-image img:hover {
+            transform: scale(1.04);
+        }
+
+        /* IMPACT SECTION */
+
+        .impact-section {
+            padding: 90px 10%;
+            background: #0f0f0f;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #1b1b1b;
+            padding: 35px;
+            width: 280px;
+            border-radius: 18px;
+
+            transition: 0.4s;
+            border: 1px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: #ff2e2e;
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: #ff2e2e;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: #cfcfcf;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: black;
+            padding: 35px 10%;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        footer p {
+            color: #aaa;
+            margin-top: 12px;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ff2e2e;
+            transform: translateY(-3px);
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .hero-content h1 {
+                font-size: 3.2rem;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav ul {
+                gap: 18px;
+                font-size: 0.9rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo img {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            <img src="logo.jpeg" alt="Logo">
+
+            <div>
+                She <span>Can</span> Foundation
+            </div>
+
+        </div>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#">Donate</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <header>
+
+        <div class="hero-content">
+
+            <h1>
+                Together We Can
+                <br>
+                Change <span>The World</span>
+            </h1>
+
+            <p>
+                She Can Foundation is dedicated to empowering women through
+                education, mentorship, opportunities, and community support.
+                Together we can inspire confidence, equality, and positive change.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#" class="btn primary-btn" onclick="showMessage()">
+                    Join Mission
+                </a>
+
+                <a href="#about" class="btn secondary-btn">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section" id="about">
+
+        <div class="section-title">
+            <h2>About <span>Us</span></h2>
+        </div>
+
+        <div class="about-container">
+
+            <div class="about-text">
+
+                <p>
+                    She Can Foundation is an NGO focused on empowering women
+                    through education, leadership, mentorship, and social
+                    development initiatives. We believe every woman deserves
+                    opportunities to grow, lead, and create meaningful impact
+                    in society.
+                </p>
+
+            </div>
+
+            <div class="about-image">
+
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop"
+                    alt="Women Empowerment">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- IMPACT SECTION -->
+
+    <section class="impact-section" id="impact">
+
+        <div class="section-title">
+            <h2>Our <span>Impact</span></h2>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <h3>Education</h3>
+
+                <p>
+                    Supporting learning opportunities and skill development
+                    programs for women and young girls.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-heart"></i>
+
+                <h3>Support</h3>
+
+                <p>
+                    Building a safe and empowering community where women can
+                    grow with confidence and support.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-people-group"></i>
+
+                <h3>Community</h3>
+
+                <p>
+                    Creating awareness campaigns and impactful initiatives
+                    that inspire positive social change.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>She Can Foundation</h2>
+
+        <p>
+            Empowering Women • Inspiring Change • Building Futures ❤️
+        </p>
+
+        <div class="social-icons">
+
+            <a href="#"><i class="fab fa-instagram"></i></a>
+
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+            <a href="#"><i class="fab fa-twitter"></i></a>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        function showMessage() {
+            alert("Thank you for supporting She Can Foundation ❤️");
+        }
+    </script>
+
+</body>
+
+</html>
